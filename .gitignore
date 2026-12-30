@@ -1,0 +1,42 @@
+# Python environments & caches
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Secrets & local environment files (keep clean template only)
+.env
+.env.*
+!.env.example
+*service*account*.json
+
+# Local runtime data & databases
+data/
+*.sqlite*
+*.zip
+
+# Node dependencies
+node_modules/
+
+# Large model weights (download/place locally if needed)
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# Exclude documentation / phase / validation / word files from repository
+# (Keep open-source license notices required for bundled libraries)
+docs/*
+!docs/licenses/
+!docs/licenses/**
+ui.md
+*.docx
+*.doc
+*.pdf
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,14 @@
+# RTX 3060 12 GB VRAM Training Configuration for 14-class Saree YOLO-seg
+task: segment
+model: models/yolov8n-seg.pt
+data: E:/Dhaaga-Saree-Studio/.cache/saree-real/data.yaml
+epochs: 60
+imgsz: 640
+batch: 8
+amp: true
+workers: 4
+device: 0
+project: E:/Dhaaga-Saree-Studio/.cache/yolo-runs
+name: saree-seg-rtx3060
+patience: 15
+cache: disk

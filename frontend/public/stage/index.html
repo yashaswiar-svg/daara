@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dhaaga — 3D Saree Studio</title>
+    <meta name="theme-color" content="#fbf8f4" />
+    <link rel="stylesheet" href="./style.css?v=3" />
+  </head>
+  <body>
+    <header>
+      <label for="drape">Drape</label>
+      <select id="drape">
+        <option value="nivi">Nivi</option>
+        <option value="seedha">Gujarati · Seedha palla</option>
+        <option value="atpoure">Bengali · Atpoure-inspired</option>
+        <option value="nauvari">Maharashtrian · Nauvari-inspired</option>
+        <option value="madisar">Tamil Madisar</option>
+        <option value="coorgi">Kodagu · Coorgi</option>
+        <option value="mekhela">Assamese Mekhela Chador</option>
+        <option value="kunbi">Goan Kunbi</option>
+        <option value="dhoti_modern">Modern Dhoti Drape</option>
+        <option value="kappulu">Andhra Kappulu</option>
+        <option value="rajrani">Rajasthani Rajrani</option>
+        <option value="surti">Surti · Parsi</option>
+        <option value="mundum">Kerala Mundum Neriyathum</option>
+        <option value="santhali">Santhali · Panchi Parhan</option>
+        <option value="pant_style">Contemporary Pant-Style</option>
+      </select>
+      <label for="fabricPreset">Fabric</label>
+      <select id="fabricPreset" title="Fabric material preset">
+        <option value="silk">Mulberry Silk</option>
+        <option value="kanjivaram">Kanjivaram Silk</option>
+        <option value="banarasi">Banarasi Silk</option>
+        <option value="cotton">Handloom Cotton</option>
+        <option value="chiffon">Chiffon</option>
+        <option value="georgette">Georgette</option>
+        <option value="organza">Organza</option>
+        <option value="linen">Linen</option>
+        <option value="satin">Satin</option>
+        <option value="net">Net</option>
+        <option value="crepe">Crepe</option>
+        <option value="tissue">Tissue Silk</option>
+      </select>
+      <label for="lighting">Lighting</label>
+      <select id="lighting" title="Lighting reference mode">
+        <option value="0">Original Colour</option>
+        <option value="1">Studio Lighting</option>
+        <option value="2">Outdoor Lighting</option>
+      </select>
+      <label for="posePreset">Pose</label>
+      <select id="posePreset" title="Avatar posture & motion">
+        <option value="natural">Natural</option>
+        <option value="catalogue">Catalogue</option>
+        <option value="static">Static</option>
+      </select>
+      <div class="actions">
+        <button
+          aria-pressed="true"
+          id="labels"
+          class="quiet"
+          title="Show or hide fabric labels"
+          aria-label="Fabric labels"
+        >
+          <i data-i="Tags"></i><span>Labels</span>
+        </button>
+        <button
+          id="reset"
+          class="quiet"
+          title="Reset all"
+          aria-label="Reset all"
+        >
+          <i data-i="RotateCcw"></i><span>Reset</span>
+        </button>
+        <a
+          href="#"
+          hidden
+          download="Dhaaga-Studio.glb"
+          id="download"
+          aria-label="Download 3D model with default measurements"
+          title="Download the model with default measurements (.glb)"
+          class="primary"
+          ><i data-i="Download"></i><span>Download model</span></a
+        >
+        <a
+          href="#"
+          hidden
+          download="Dhaaga-Studio-fitted.glb"
+          id="downloadFit"
+          aria-label="Download 3D model with current measurements"
+          title="Download the model with the current slider measurements (.glb)"
+          class="quiet"
+          ><i data-i="Download"></i><span>Fitted GLB</span></a
+        >
+      </div>
+    </header>
+    <main>
+      <aside class="left">
+        <div class="group">
+          <div class="section-title">
+            <h1>Mannequin</h1>
+            <div class="seg" aria-label="Units">
+              <button id="cm" aria-pressed="true">cm</button
+              ><button id="inch" aria-pressed="false">in</button>
+            </div>
+          </div>
+          <div id="measure"></div>
+          <div class="tones">
+            <h3>Skin tone</h3>
+            <div id="tones"></div>
+          </div>
+        </div>
+        <div class="second">
+          <div id="port">
+            <button id="portrait" class="locate">Try a portrait</button
+            ><input
+              id="faceFile"
+              type="file"
+              accept="image/jpeg,image/webp,image/png"
+              hidden
+            />
+            <p id="faceNote" aria-live="polite">
+              Optional face texture on the same head. Processed locally and
+              excluded from downloads.
+            </p>
+          </div>
+          <div id="customGlbBox">
+            <button id="loadGlb" class="quiet glb-btn" title="Load a real reconstructed 3D GLB model (e.g. from TRELLIS, Hunyuan3D, Tripo3D, or Blender)">
+              <i data-i="Box"></i><span>Load 3D GLB</span>
+            </button>
+            <input id="glbFile" type="file" accept=".glb,model/gltf-binary" hidden />
+            <p id="glbNote" aria-live="polite">
+              Load a reconstructed multi-view .glb to inspect it in true 360° PBR studio lighting.
+            </p>
+          </div>
+          <div class="hint">
+            <i data-i="Info"></i>
+            <p id="stageDisclaimer">
+              Built-in preview maps visible saree crops onto a 3D avatar mesh (not a photorealistic AI human photo). Fit is approximate.
+            </p>
+          </div>
+        </div>
+      </aside>
+      <section id="stage" aria-label="3D saree viewer">
+        <div
+          id="canvasWrap"
+          role="group"
+          tabindex="0"
+          aria-label="Drag to turn the model. Arrow keys rotate, plus and minus zoom. Home resets the view."
+        ></div>
+        <div class="viewname"><i data-i="Box"></i><span id="viewHeading">3D Preview</span><span id="angleReadout" class="angle-chip" aria-live="polite">0°</span></div>
+        <button
+          class="icon glass"
+          id="expand"
+          aria-label="Full screen preview"
+          title="Full screen preview"
+        >
+          <i data-i="Maximize"></i>
+        </button>
+        <div id="loader">
+          <div class="spinner"></div>
+          <div>Loading the drape…</div>
+        </div>
+        <div id="points"></div>
+        <div id="orbitHint"><i data-i="Rotate3d"></i>Drag or swipe to rotate 360°</div>
+        <div class="bar">
+          <button
+            id="spin"
+            aria-label="Auto-rotate 360 degrees"
+            aria-pressed="false"
+            title="Auto-rotate 360°"
+          >
+            <i data-i="Play"></i>360°
+          </button>
+          <button id="viewFront" title="Front view (0°)" aria-label="Front view 0 degrees">Front</button>
+          <button id="viewLeft" title="Left side view (90°)" aria-label="Left side view 90 degrees">Left</button>
+          <button id="viewBack" title="Back view (180°)" aria-label="Back view 180 degrees">Back</button>
+          <button id="viewRight" title="Right side view (270°)" aria-label="Right side view 270 degrees">Right</button>
+          <span></span>
+          <button id="less" aria-label="Zoom out" title="Zoom out">
+            <i data-i="Minus"></i>
+          </button>
+          <button id="more" aria-label="Zoom in" title="Zoom in">
+            <i data-i="Plus"></i>
+          </button>
+          <span></span>
+          <button id="home" aria-label="Reset camera and rotation" title="Reset rotation &amp; camera">
+            <i data-i="Focus"></i>
+          </button>
+          <button id="snapshot" aria-label="Download PNG preview" title="Download rendered PNG preview">
+            <i data-i="Download"></i>PNG
+          </button>
+        </div>
+      </section>
+      <aside class="right">
+        <div class="design">
+          <div class="eyebrow">SAMPLE SAREE</div>
+          <h2>Crimson &amp; gold</h2>
+          <div class="subtitle">Nivi drape</div>
+        </div>
+        <div class="details">
+          <div class="tabs" id="tabs"></div>
+          <div aria-live="polite">
+            <h2 id="partTitle">Pallu</h2>
+            <p id="partText"></p>
+          </div>
+          <button class="fabric" id="fabric" aria-label="Expand fabric detail">
+            <span class="pattern"></span
+            ><span class="icon glass"><i data-i="Expand"></i></span>
+          </button>
+          <button id="locate" class="locate">
+            <i data-i="Scan"></i>Focus on pallu
+          </button>
+        </div>
+      </aside>
+    </main>
+    <dialog id="swatch">
+      <div class="top">
+        <h2 id="dt">Pallu</h2>
+        <button id="close" class="icon" aria-label="Close">
+          <i data-i="X"></i>
+        </button>
+      </div>
+      <div id="big"></div>
+    </dialog>
+    <script src="./icons.js?v=3"></script>
+    <script src="./app.js?v=3" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+DHAAGA  |  Saree photo studio and 3D try-on
+
+1. Extract the full ZIP to a folder you can write to.
+2. Install 64-bit Python 3.12 if needed. On Windows, enable Add Python to PATH.
+3. Start the app.
+   Windows       Double-click start-windows.bat
+   macOS/Linux   Open a terminal in this folder and run sh start-macos-linux.sh
+4. Wait for the browser. The first run downloads Python packages.
+   If needed, open http://127.0.0.1:8000/
+5. Select Flat lay to see the six sample views. Open Border, then Adjust.
+   Try “Show the border with more clarity” in the studio assistant.
+   Select Try on in 3D and switch between Nivi and Gujarati.
+
+6. To try a shopping link, choose Product link and paste the public HTTPS
+   product address. Select Find photos, pick the correct saree, then select
+   Analyse this photo. Check the crops before opening Try on in 3D.
+   Use the store link to check current prices and purchase there.
+   If photos are blocked, select Upload photo & keep link.
+
+Keep the terminal open. Press Ctrl+C to stop the app.
+No GPU, Node.js, Firebase credentials or paid API key is needed for this demo.
+
+The local detector proposes areas for you to check. Mark unseen parts as
+Not visible. The 3D preview repeats fabric from the visible crops.
+Use Download ZIP in the app for the original-resolution photo details.
+
+Read README.md for setup help, optional AI and Firebase settings,
+the MCP server, privacy notes and known limitations.
+
